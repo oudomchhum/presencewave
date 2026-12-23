@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PresenceWave Activity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#141217;color:#fff;min-height:100vh;display:grid;place-items:center}
+.card{width:min(680px,92vw);background:#1e1b24;border:1px solid #332e3d;border-radius:24px;padding:28px;box-shadow:0 24px 80px #0008}
+.logo{width:96px;height:96px;border-radius:24px;background:#141217;display:grid;place-items:center;font-size:52px;color:#e2703a;font-weight:900}
+h1{margin:18px 0 6px;font-size:42px}p{color:#b8b2c4;line-height:1.6}
+.wave{display:flex;gap:8px;align-items:center;height:90px;margin:24px 0}.wave i{flex:1;background:#e2703a;border-radius:99px;animation:p 1s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}.wave i:nth-child(6){animation-delay:.5s}.wave i:nth-child(7){animation-delay:.6s}
+@keyframes p{from{height:24px}to{height:86px}}
+button{background:#e2703a;color:#fff;border:0;border-radius:14px;padding:14px 20px;font-weight:800;cursor:pointer}
+#status{margin-top:16px;color:#8ee6a8}
+</style></head><body><main class="card">
+<div class="logo">▶</div><h1>PresenceWave</h1>
+<p>Show what you watch and listen to, together in Discord voice call. Friends in this channel can join this Activity.</p>
+<div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="join">Join PresenceWave</button><div id="status">Connecting to Discord…</div>
+</main>
+<script type="module">
+const status=document.getElementById('status');
+try{
+  const { DiscordSDK } = await import('https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk@1/+esm');
+  const sdk=new DiscordSDK('1585282296427061430');
+  await sdk.ready();
+  status.textContent='Connected inside Discord voice call ✓';
+}catch(e){ status.textContent='Open this page from Discord Activity launcher. Preview mode.'; }
+document.getElementById('join').onclick=()=>status.textContent='You are in PresenceWave Activity ✓';
+</script></body></html>
