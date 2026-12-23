@@ -29,9 +29,9 @@ function buildActivity(data, now = Date.now()) {
     type: [2, 3].includes(data.type) ? data.type : 3,
     details,
     state: clip(data.state || data.service || "PresenceWave"),
-    assets: { large_text: clip(data.service || "PresenceWave", 64), small_image: "presencewave", small_text: "PresenceWave" },
+    assets: { large_text: clip(data.service || "PresenceWave", 64), small_image: "presencewave_icon", small_text: "PresenceWave" },
   };
-  activity.assets.large_image = /^https:\/\//.test(data.image || "") ? data.image : "presencewave";
+  activity.assets.large_image = /^https:\/\//.test(data.image || "") ? data.image : "presencewave_icon";
   const duration = Number(data.duration) || 0;
   const current = Number(data.currentTime) || 0;
   if (duration > 0 && current >= 0 && current < duration) {
