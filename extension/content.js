@@ -45,8 +45,10 @@
     const key = data ? [data.service, data.details, data.state, data.paused, Math.floor(data.currentTime/5)].join("|") : "none";
     ticks += 1; if (key === lastKey && ticks % 5 !== 0) return;
     lastKey = key;
-    chrome.runtime.sendMessage({ kind: "presence", data }).catch(() => {});
+    if (!chrome.runtime?.id) { clearInterval(timer); return; }
+    try { chrome.runtime.sendMessage({ kind: "presence", data }).catch(() => {}); }
+    catch { clearInterval(timer); }
   }
-  setInterval(tick, 2000);
+  const timer = setInterval(tick, 2000);
   tick();
 })();
