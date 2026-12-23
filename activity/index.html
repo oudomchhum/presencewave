@@ -20,7 +20,7 @@ button{background:#e2703a;color:#fff;border:0;border-radius:14px;padding:14px 20
 <script type="module">
 const status=document.getElementById('status');
 try{
-  const { DiscordSDK } = await import('https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk@1/+esm');
+  const { DiscordSDK } = await import(location.hostname.endsWith('discordsays.com') ? '/.proxy/jsdelivr/npm/@discord/embedded-app-sdk@1/+esm' : 'https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk@1/+esm');
   const sdk=new DiscordSDK('1585282296427061430');
   await sdk.ready();
   status.textContent='Connected inside Discord voice call ✓';
