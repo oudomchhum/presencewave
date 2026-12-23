@@ -1,0 +1,7 @@
+{
+  "name": "presencewave",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Discord Rich Presence for YouTube, YouTube Music and Twitch",
+  "scripts": { "start": "node bridge/bridge.js", "test": "node --test tests/bridge.test.js" }
+}
